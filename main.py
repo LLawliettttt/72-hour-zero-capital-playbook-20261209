@@ -1,0 +1,25 @@
+#!/usr/bin/env python3
+"""Write the 72-hour zero-capital $500 playbook to /output/entry.txt.
+
+Stdlib only, deterministic, no network, no reads outside the repo.
+"""
+
+import os
+
+PLAYBOOK = """$0 TO $500 IN 72 HOURS
+1. H0-12, Upwork: Shopify owners losing sales, slow checkout. Fix: checkout under 2s, $100. Send: 'Hi [Name], I fix your slow checkout for $100, pay on delivery. Start today?'
+2. H12-24, Fiverr: founders with no launch page. Build: 1-page site + copy, $100. Send: 'Hi, I build your launch page in 24h for $100, pay on delivery. Send your product link?'
+3. H24-36, Contra: local clinics losing bookings. Build: booking form, $100. Send: 'Hi [Name], I add online booking to your site for $100, live tomorrow, pay on delivery.'
+4. H36-48, Upwork: Etsy sellers losing repeat buyers. Build: popup + welcome email, $100. Send: 'Hi [Name], I add an email popup that wins back buyers for $100, pay when live.'
+5. H48-72, Fiverr: podcasters with no episode page. Build: episode page + notes, $100. Send: 'Hi, I build your episode page in 12h for $100, pay on completion. Send your latest episode?'
+Total: 5 x $100 = $500, paid on delivery."""
+
+
+def main():
+    os.makedirs("/output", exist_ok=True)
+    with open("/output/entry.txt", "w", encoding="utf-8") as f:
+        f.write(PLAYBOOK)
+
+
+if __name__ == "__main__":
+    main()
